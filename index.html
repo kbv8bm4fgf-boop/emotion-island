@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情緒小島 Emotion Island</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            min-height: 100vh;
+            font-family: Arial, "Noto Sans TC", sans-serif;
+            background: linear-gradient(135deg, #fff4df, #e5f5ed);
+            color: #43534b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 760px;
+            padding: 40px 25px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(80,110,90,0.12);
+        }
+
+        .island {
+            font-size: 55px;
+        }
+
+        h1 {
+            color: #527e68;
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #527e68;
+            margin-top: 15px;
+        }
+
+        .subtitle {
+            color: #89968d;
+            line-height: 1.8;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .start-button, .next-button, .back-button {
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-size: 17px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        .start-button, .next-button {
+            background: #83b99b;
+            color: white;
+        }
+
+        .back-button {
+            background: #edf3ef;
+            color: #527e68;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .emotion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 25px 0;
+        }
+
+        .emotion-card {
+            border: 3px solid transparent;
+            border-radius: 20px;
+            padding: 20px 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #43534b;
+            font-size: 18px;
+        }
+
+        .emotion-card .emoji {
+            display: block;
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .emotion-card.selected {
+            border-color: #527e68;
+            transform: scale(1.04);
+        }
+
+        .happy { background: #fff2cf; }
+        .sad { background: #dfedff; }
+        .angry { background: #ffe1de; }
+        .scared { background: #eee3ff; }
+        .calm { background: #dff4e5; }
+        .surprised { background: #ffead5; }
+
+        .message {
+            background: #f1f8f3;
+            padding: 20px;
+            border-radius: 18px;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 480px) {
+            .emotion-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+    <!-- 首頁 -->
+    <section id="home" class="screen active">
+        <div class="island">🏝️</div>
+
+        <h1>情緒小島</h1>
+
+        <p class="subtitle">
+            Emotion Island<br>
+            每一種心情，都值得被理解。
+        </p>
+
+        <h2>嗨！今天的你，心情如何呢？</h2>
+
+        <p class="subtitle">
+            讓我們一起認識自己的情緒，<br>
+            找到表達感受的小方法吧！
+        </p>
+
+        <button class="start-button" onclick="showScreen('emotion')">
+            開始探索 ✨
+        </button>
+    </section>
+
+
+    <!-- 情緒選擇頁 -->
+    <section id="emotion" class="screen">
+
+        <div class="island">🌈</div>
+
+        <h1>今天的心情</h1>
+
+        <p class="subtitle">
+            請選擇一個最接近你現在心情的表情。
+        </p>
+
+        <div class="emotion-grid">
+
+            <button class="emotion-card happy"
+                onclick="selectEmotion('開心', '😊', this)">
+                <span class="emoji">😊</span>
+                開心
+            </button>
+
+            <button class="emotion-card sad"
+                onclick="selectEmotion('難過', '😢', this)">
+                <span class="emoji">😢</span>
+                難過
+            </button>
+
+            <button class="emotion-card angry"
+                onclick="selectEmotion('生氣', '😠', this)">
+                <span class="emoji">😠</span>
+                生氣
+            </button>
+
+            <button class="emotion-card scared"
+                onclick="selectEmotion('害怕', '😨', this)">
+                <span class="emoji">😨</span>
+                害怕
+            </button>
+
+            <button class="emotion-card calm"
+                onclick="selectEmotion('平靜', '😌', this)">
+                <span class="emoji">😌</span>
+                平靜
+            </button>
+
+            <button class="emotion-card surprised"
+                onclick="selectEmotion('驚訝', '😲', this)">
+                <span class="emoji">😲</span>
+                驚訝
+            </button>
+
+        </div>
+
+        <p id="selection-message" class="subtitle">
+            還沒有選擇心情喔！
+        </p>
+
+        <button class="back-button" onclick="showScreen('home')">
+            返回首頁
+        </button>
+
+        <button class="next-button" onclick="confirmEmotion()">
+            確認心情 →
+        </button>
+
+    </section>
+
+
+    <!-- 選擇結果頁 -->
+    
+<section id="result" class="screen">
+
+    <div class="island">🌷</div>
+
+    <h1>謝謝你分享心情！</h1>
+
+    <div class="message">
+        <p>你現在的心情是：</p>
+
+        <div id="result-emoji" style="font-size:65px;"></div>
+
+        <h2 id="result-name"></h2>
+
+        每一種感受都值得被聽見。
+    </div>
+
+    <p class="subtitle">
+        願意認識自己的心情，<br>
+        就是一件很棒的事情！
+    </p>
+
+    <div class="message">
+        <h2>🌱 你的心情有多強烈呢？</h2>
+        <p>選一個最接近現在感受的程度吧！</p>
+
+        <div class="intensity-options">
+            <button class="intensity-card"
+                onclick="selectIntensity('一點點')">
+                🌱<br>一點點
+            </button>
+
+            <button class="intensity-card"
+                onclick="selectIntensity('中等')">
+                🌿<br>中等
+            </button>
+
+            <button class="intensity-card"
+                onclick="selectIntensity('非常強烈')">
+                🌳<br>非常強烈
+            </button>
+        </div>
+
+        <p id="intensity-message">
+            還沒有選擇心情強度喔！
+        </p>
+        <p id="intensity-advice"></p>
+    </div>
+
+    <div id="helper-result" class="message" style="display:none;">
+        <h2>🏝️ 情緒小幫手</h2>
+
+        <h3>💬 我可以這樣表達</h3>
+        <p id="expression-text"></p>
+
+        <h3>🌈 我可以試試看</h3>
+        <p id="activity-text"></p>
+
+        <h3>🤝 老師可以這樣陪伴我</h3>
+        <p id="teacher-text"></p>
+    </div>
+
+    <button class="back-button" onclick="resetEmotion()">
+        重新選擇
+    </button>
+
+    <button class="next-button" onclick="showScreen('home')">
+        回到首頁
+    </button>
+
+</section>
+
+
+    <div class="subtitle" style="font-size:12px; margin-top:25px;">
+        情緒小島 Emotion Island
+    </div>
+
+</main>
+
+
+<script>
+
+    // 儲存幼兒選擇的情緒
+    let selectedEmotion = "";
+    let selectedEmoji = "";
+    let selectedIntensity = "";
+
+    // 切換不同頁面
+    function showScreen(screenId) {
+
+        document.querySelectorAll(".screen").forEach(screen => {
+            screen.classList.remove("active");
+        });
+
+        document.getElementById(screenId).classList.add("active");
+
+    }
+
+    // 選擇情緒
+    function selectEmotion(name, emoji, button) {
+
+        selectedEmotion = name;
+        selectedEmoji = emoji;
+
+        // 清除其他卡片的選取狀態
+        document.querySelectorAll(".emotion-card").forEach(card => {
+            card.classList.remove("selected");
+        });
+
+        // 標記目前選擇的卡片
+        button.classList.add("selected");
+
+        document.getElementById("selection-message").textContent =
+            "你選擇了「" + name + "」！";
+
+    }
+// 重置情緒選擇
+function resetEmotion() {
+    selectedEmotion = "";
+    selectedEmoji = "";
+    selectedIntensity = "";
+
+    document.querySelectorAll(".emotion-card").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    document.getElementById("selection-message").textContent =
+        "還沒有選擇心情喔！";
+    document.getElementById("intensity-message").textContent =
+        "還沒有選擇心情強度喔！";
+        document.getElementById("intensity-advice").textContent = "";
+    document.getElementById("helper-result").style.display = "none";
+
+    showScreen("emotion");
+}
+
+// 選擇情緒強度
+
+function selectIntensity(intensity) {
+    selectedIntensity = intensity;
+
+    document.getElementById("intensity-message").textContent =
+        "你選擇了：" + intensity;
+
+    // 根據情緒強度提供不同提醒
+    const intensityAdvice = {
+        "一點點": "🌱 可以先留意自己的感受，想分享時再慢慢說出來。",
+        "中等": "🌿 可以先停下來，慢慢呼吸，再試著說說發生了什麼事。",
+        "非常強烈": "🌳 可以先找信任的大人陪伴，讓自己在安全的環境中休息，準備好再表達。"
+    };
+
+    document.getElementById("intensity-advice").textContent =
+        intensityAdvice[intensity];
+
+    const emotion = selectedEmotion;
+
+    const guidance = {
+        "開心": {
+            expression: "我現在覺得很開心！",
+            activity: "可以和朋友分享快樂，或畫下開心的事情。",
+            teacher: "陪伴孩子分享快樂，並肯定他的感受。"
+        },
+        "難過": {
+            expression: "我現在有一點難過，我希望有人陪我。",
+            activity: "可以找信任的大人說說話，或畫出自己的心情。",
+            teacher: "先接納孩子的感受，耐心傾聽，不急著要求孩子停止難過。"
+        },
+        "生氣": {
+            expression: "我現在很生氣，我需要一點時間。",
+            activity: "可以暫停一下、慢慢呼吸，或找一個安靜的地方休息。",
+            teacher: "先確保孩子與周遭安全，陪伴孩子冷靜，再一起了解原因。"
+        },
+        "害怕": {
+            expression: "我現在有點害怕，我想找人陪我。",
+            activity: "可以找信任的大人陪伴，或抱著喜歡的玩偶。",
+            teacher: "給予安全感，陪孩子了解讓他害怕的事情。"
+        },
+        "平靜": {
+            expression: "我現在覺得很平靜、很舒服。",
+            activity: "可以閱讀故事、畫畫，或享受安靜的時光。",
+            teacher: "尊重孩子目前的狀態，也可以邀請孩子分享感受。"
+        },
+        "驚訝": {
+            expression: "哇！這件事情讓我覺得很驚訝！",
+            activity: "可以說說發生了什麼事，或畫下讓自己驚訝的瞬間。",
+            teacher: "陪孩子整理事件，鼓勵孩子用自己的話描述感受。"
+        }
+    };
+
+    const result = guidance[emotion];
+
+    document.getElementById("expression-text").textContent =
+        result.expression;
+
+    document.getElementById("activity-text").textContent =
+        result.activity;
+
+    document.getElementById("teacher-text").textContent =
+        result.teacher;
+
+    document.getElementById("helper-result").style.display = "block";
+}
+
+    // 確認選擇
+    function confirmEmotion() {
+
+        if (selectedEmotion === "") {
+
+            document.getElementById("selection-message").textContent =
+                "請先選擇一個心情喔！";
+
+            return;
+        }
+
+        document.getElementById("result-emoji").textContent =
+            selectedEmoji;
+
+        document.getElementById("result-name").textContent =
+            selectedEmotion;
+
+        showScreen("result");
+
+    }
+
+</script>
+
+</body>
+</html>
